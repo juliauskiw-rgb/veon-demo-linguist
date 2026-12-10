@@ -1,0 +1,205 @@
+---
+// Prices: tabs by language (Ukrainian name + greeting in its own script) and "stairs": the price per person drops as more people share
+// the lesson; the height of each step is proportional to its price (bar = price / the highest price of that language), the price
+// stands inside the top of its step, the format is captioned under it. Static HTML, visible without JS (C-022, R-UX-05).
+// Without JS all four languages are shown one under another; page.ts turns them into tabs.
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import FutureLink from "./FutureLink.astro";
+import { languages, FUTURE } from "../data/site";
+import type { Column } from "../data/site";
+
+// caption under each step: the format in words, then who it is for
+const FORMAT: Record<Column["id"], string> = { solo: "Індивідуально", duo: "Напівіндивідуально", group: "Міні-група" };
+const caption = (c: Column) => (c.id === "group" ? `${c.people} · 2 заняття на тиждень` : `${c.title} · ${c.people}`);
+---
+<Section id="prices" class="prices block" rec="R-UX-05,G-R001,G-R003,M-R002">
+  <span id="tsiny" class="prices__anchor" aria-hidden="true"></span>
+  <div class="container">
+    <div class="prices__head">
+      <h2>Скільки коштує заняття</h2>
+      <p class="prices__sub muted">Ціна за людину за одне заняття 60&nbsp;хвилин</p>
+    </div>
+
+    <div class="tabs" role="tablist" aria-label="Мова навчання" data-tabs hidden>
+      {languages.map((l, i) => (
+        <button class="tab" type="button" role="tab" id={`tab-${l.id}`} aria-controls={`tsiny-${l.id}`} aria-selected={i === 0 ? "true" : "false"} tabindex={i === 0 ? 0 : -1} data-lang={l.id}>
+          <span class="tab__name">{l.name}</span>
+          <span class="tab__hello" lang={l.id} dir={l.dir}>{l.hello}</span>
+        </button>
+      ))}
+    </div>
+
+    {languages.map((l) => {
+      const top = l.columns.reduce((m, c) => Math.max(m, c.price), 0);
+      const base = l.columns[0].price;
+      return (
+      <div class="panel" id={`tsiny-${l.id}`} role="tabpanel" aria-labelledby={`tab-${l.id}`} data-panel={l.id} tabindex="-1">
+        <p class="panel__lang"><span>{l.name}</span> <span lang={l.id} dir={l.dir}>{l.hello}</span></p>
+        <div class="stairs" role="group" aria-label={`${l.name}: ціна за людину залежно від кількості учнів`}>
+          {l.columns.map((c) => (
+            <div class="step" data-col={c.id} style={`--h:${(c.price / top).toFixed(4)}`}>
+              <div class="step__head"><h3 class="step__title">{FORMAT[c.id]}</h3><p class="step__people">{caption(c)}</p></div>
+              <div class="step__stage">
+                <div class="step__tag">
+                  <p class="step__price nums"><span class="step__num">{c.price}</span> <span class="step__cur">грн</span></p>
+                  {c.price < base && <p class="step__save nums">на {Math.round((1 - c.price / base) * 100)}% дешевше</p>}
+                </div>
+                <span class="step__bar" aria-hidden="true"></span>
+              </div>
+              <div class="step__body">
+                {c.variants.length > 0 && (
+                  <ul class="step__vars">
+                    {c.variants.map((v) => (
+                      <li data-variant={v.id}><span>{v.name}</span> <span class="nums">{v.price}&nbsp;грн</span></li>
+                    ))}
+                  </ul>
+                )}
+                <TgButton label="Запитати в Telegram" full class="step__tg" />
+              </div>
+            </div>
+          ))}
+          {l.columns.length < 3 && (
+            <div class="step step--none">
+              <p>Для цієї мови — один на один або удвох.</p>
+            </div>
+          )}
+        </div>
+      </div>
+      );
+    })}
+
+    <p class="prices__all"><FutureLink note={FUTURE}>Усі ціни</FutureLink></p>
+  </div>
+</Section>
+
+<style>
+  .prices { position: relative; }
+  .prices__anchor { position: absolute; top: 0; }
+  .prices__head { display: grid; gap: var(--s-2); margin-bottom: var(--s-5); scroll-margin-top: calc(var(--header-h) + var(--s-3)); }
+  .prices__sub { font-size: var(--fs-21); }
+
+  /* tabs: 2×2 on phone */
+  .tabs { display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); margin-bottom: var(--s-5); }
+  .tabs[hidden] { display: none; }
+  :global(.js) .tabs[hidden] { display: grid; }
+  .tab {
+    display: flex; flex-direction: column; align-items: flex-start; justify-content: center; gap: 0.125rem;
+    min-height: 64px; padding: 0.5rem 1rem;
+    font: 600 var(--fs-17)/1.2 var(--font-body); color: var(--color-text); text-align: left;
+    background: var(--color-surface); border: 1.5px solid transparent; border-radius: var(--radius);
+    cursor: pointer;
+    transition: background-color var(--dur-fast) var(--ease-out), transform var(--dur-fast) var(--ease-out);
+  }
+  .tab__hello { font: 400 var(--fs-14)/1.3 var(--font-display); color: var(--color-muted); }
+  .tab[aria-selected="true"] { background: var(--color-accent); }
+  .tab[aria-selected="true"] .tab__hello { color: var(--color-text); }
+  @media (hover: hover) { .tab[aria-selected="false"]:hover { border-color: var(--color-text); } }
+  .tab:active { transform: scale(0.98); }
+
+  .panel + .panel { margin-top: var(--s-8); }
+  :global(.js) .panel + .panel { margin-top: 0; }
+  /* before page.ts runs: show only the first language, so nothing jumps */
+  :global(.js) .prices:not(:global(.is-ready)) .panel:not([data-panel="en"]) { display: none; }
+  .panel:focus { outline: none; }
+  .panel__lang { display: flex; gap: var(--s-2); align-items: baseline; margin-bottom: var(--s-3); font: 600 var(--fs-27)/1.2 var(--font-display); }
+  .panel__lang [lang] { color: var(--color-muted); font-size: var(--fs-21); }
+  :global(.js) .panel__lang { display: none; }
+
+  /* stairs, phone: one row per step — price left, bar under it, details right */
+  .stairs { display: grid; border-top: 1.5px solid var(--color-text); }
+  .step {
+    position: relative; isolation: isolate;
+    display: grid; grid-template-columns: minmax(0, 1fr); gap: var(--s-2);
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--color-line-strong);
+  }
+  .step__head { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-1); }
+  .step__title { font: 600 var(--fs-21)/1.2 var(--font-body); }
+  .step__people { font-size: var(--fs-14); font-weight: 400; color: var(--color-muted); }
+  .step__stage { display: grid; gap: var(--s-1); }
+  .step__tag { display: flex; flex-wrap: wrap; align-items: baseline; gap: 0 var(--s-2); }
+  .step__price { display: flex; align-items: baseline; gap: 0.375rem; }
+  .step__save { font-size: var(--fs-14); font-weight: 600; }
+  .step__num { font: 600 clamp(3rem, 2.2rem + 3vw, 4.5rem)/1 var(--font-body); letter-spacing: -0.02em; }
+  .step__cur { font-size: var(--fs-21); font-weight: 400; }
+  .step__bar {
+    display: block; height: 12px; border-radius: 6px;
+    background: var(--color-brand);
+    transform: scaleX(var(--h)); transform-origin: left;
+  }
+  .step__body { display: grid; gap: var(--s-2); align-content: start; }
+  .step__vars { list-style: none; display: grid; }
+  .step__vars li {
+    position: relative; isolation: isolate;
+    display: flex; justify-content: space-between; gap: var(--s-2);
+    padding: 0.5rem 0; border-top: 1px dashed var(--color-line-strong);
+  }
+  .step__vars li span:last-child { font-weight: 600; white-space: nowrap; }
+  .step--none { align-content: center; color: var(--color-muted); }
+  .step--none p { max-width: 32ch; font-size: var(--fs-17); }
+
+  /* motion 2: the chosen column or line gets an orange plane that fades out */
+  .step::after, .step__vars li::after {
+    content: ""; position: absolute; inset: 0 calc(-1 * var(--s-1)); z-index: -1;
+    background: var(--color-accent); border-radius: var(--radius-s); opacity: 0; pointer-events: none;
+  }
+  .step:global(.is-flash)::after, .step__vars li:global(.is-flash)::after { animation: flash 900ms var(--ease-out) 1 both; }
+  @keyframes flash { 0%, 35% { opacity: 0.9; } 100% { opacity: 0; } }
+
+  .prices__all { margin-top: var(--s-4); }
+
+  @media (min-width: 600px) {
+    .tabs { display: flex; flex-wrap: wrap; }
+    :global(.js) .tabs[hidden] { display: flex; }
+    .tab { min-width: 168px; }
+  }
+
+  /* stairs, desktop: three columns side by side, the price stands on a step as high as the price */
+  @media (min-width: 900px) {
+    .prices__head { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); align-items: end; }
+    .prices__head h2 { grid-column: 1 / span 7; text-wrap: balance; }
+    .prices__sub { grid-column: 8 / -1; }
+    /* rows shared by all columns (subgrid): stage with the steps on one axis, caption, details. PRO lines sit on one height */
+    .stairs { grid-template-columns: repeat(3, minmax(0, 1fr)); grid-template-rows: auto auto 1fr; border-top: 0; }
+    .step {
+      grid-row: span 3; grid-template-rows: subgrid; gap: 0;
+      padding: 0 var(--s-4) 0; border-bottom: 0;
+      border-left: 1px solid var(--color-line-strong);
+    }
+    .step:first-child { border-left: 0; padding-left: 0; }
+    .step:last-child { padding-right: 0; }
+    .step__stage { grid-row: 1; --stage: 240px; position: relative; height: var(--stage); display: block; border-bottom: 1.5px solid var(--color-text); }
+    .step__bar {
+      position: absolute; left: 0; right: 0; bottom: 0; height: var(--stage);
+      border-radius: var(--radius) var(--radius) 0 0;
+      background: var(--color-brand);
+      transform: scaleY(var(--h)); transform-origin: bottom;
+    }
+    /* the price stands inside the top of its own step */
+    .step__tag {
+      position: absolute; z-index: 1; left: var(--s-2); right: var(--s-2);
+      top: calc((1 - var(--h)) * var(--stage) + var(--s-2));
+      flex-direction: column; align-items: flex-start; gap: 0.25rem;
+    }
+    .step__num { font-size: clamp(3.25rem, 1.6rem + 3vw, 5rem); }
+    .step__head { grid-row: 2; display: grid; gap: 0.125rem; align-content: start; padding-top: var(--s-2); }
+    .step__title { font-size: var(--fs-17); }
+    .step__body { grid-row: 3; padding-top: var(--s-2); display: flex; flex-direction: column; gap: var(--s-2); }
+    .step__body :global(.step__tg) { margin-top: auto; }
+    .step--none { grid-row: span 3; display: flex; flex-direction: column; justify-content: center; }
+    .step--none p {
+      max-width: none; padding: var(--s-4);
+      border: 1.5px dashed var(--color-line-strong); border-radius: var(--radius);
+    }
+  }
+
+  @media (min-width: 1200px) {
+    .step__title { font-size: var(--fs-21); }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .step:global(.is-flash)::after, .step__vars li:global(.is-flash)::after { animation: none; opacity: 0.9; }
+    .tab, .tab:active { transition: none; transform: none; }
+  }
+</style>

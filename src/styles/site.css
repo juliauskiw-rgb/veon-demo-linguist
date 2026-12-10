@@ -1,0 +1,77 @@
+/* Linguist: shared type, buttons, links, focus. Values only through tokens.css. */
+body {
+  font-size: var(--fs-17);
+  line-height: var(--lh-text);
+  font-feature-settings: "kern" 1;
+}
+h1, h2, h3 { margin: 0; font-family: var(--font-display); font-weight: 700; line-height: var(--lh-tight); letter-spacing: -0.01em; }
+h2 { font-size: var(--fs-h2); font-variation-settings: "CRSV" 0.6; }
+p { margin: 0; }
+ul, ol { margin: 0; padding: 0; }
+/* Japanese and Arabic greetings: no extra webfont, the system supplies the glyphs (concept §5) */
+[lang="ja"], [lang="ar"] { letter-spacing: 0; }
+html { overflow-x: clip; }
+body { overflow-x: clip; scrollbar-color: var(--color-link) var(--color-surface); }
+::selection { background: var(--color-brand); color: var(--color-text); }
+
+.container { width: min(100% - 2 * var(--space), var(--container)); }
+.lead { font-size: var(--fs-21); line-height: 1.45; max-width: 36ch; }
+.muted { color: var(--color-muted); }
+.nums { font-variant-numeric: tabular-nums lining-nums; }
+.nowrap { white-space: nowrap; }
+
+/* focus: ink ring on light and turquoise planes; paper ring on ink */
+:focus-visible { outline: 3px solid var(--color-text); outline-offset: 2px; border-radius: 4px; }
+.on-ink :focus-visible { outline-color: var(--color-on-ink); }
+
+/* text links */
+.link { color: var(--color-link); text-decoration: underline; text-decoration-thickness: 1px; text-underline-offset: 0.2em; transition: text-decoration-thickness var(--dur-fast) var(--ease-out); }
+.link:hover { text-decoration-thickness: 2px; }
+.on-brand .link, .on-accent .link { color: var(--color-text); }
+
+/* buttons */
+.btn {
+  --lift: 0px;
+  position: relative;
+  display: inline-flex; align-items: center; justify-content: center; gap: 0.625rem;
+  min-height: var(--btn-h); padding: 0 1.375rem;
+  border-radius: var(--radius); border: 2px solid transparent;
+  font: 600 var(--fs-17)/1.1 var(--font-body);
+  text-decoration: none; white-space: nowrap; cursor: pointer;
+  transform: translateY(var(--lift));
+  transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out), color var(--dur-fast) var(--ease-out);
+}
+.btn__icon { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+.btn--tg { background: var(--color-accent); color: var(--color-accent-ink); }
+.btn--ghost { background: transparent; color: var(--color-text); border-color: var(--color-text); }
+.btn--ghost-light { background: transparent; color: var(--color-on-ink); border-color: var(--color-on-ink); }
+.btn--s { min-height: var(--btn-h-s); padding: 0 1rem; font-size: var(--fs-14); }
+.btn--full { width: 100%; }
+@media (hover: hover) {
+  .btn:hover { --lift: -2px; box-shadow: var(--shadow-lift); }
+  .btn--tg:hover .btn__icon { transform: translate(3px, -1px); }
+  .btn--ghost:hover { background: var(--color-text); color: var(--color-bg); }
+  .btn--ghost-light:hover { background: var(--color-on-ink); color: var(--color-text); }
+}
+.btn:active { transform: translateY(0) scale(0.98); box-shadow: none; }
+.btn:disabled, .btn[aria-disabled="true"] { opacity: 0.5; cursor: not-allowed; transform: none; box-shadow: none; }
+
+/* FutureLink: a page that is not built yet, styled as a quiet part of the design */
+.future-link { gap: 0.4rem; color: var(--color-muted); text-decoration: underline dotted 1px; text-underline-offset: 0.25em; }
+.on-brand .future-link, .on-accent .future-link { color: var(--color-text); }
+.on-ink .future-link { color: var(--color-on-ink); }
+.future-link__note[aria-hidden="true"] { font-family: var(--font-body); font-weight: 600; background: var(--color-text); color: var(--color-bg); }
+.on-ink .future-link__note[aria-hidden="true"] { background: var(--color-on-ink); color: var(--color-text); }
+
+/* block rhythm */
+.block { padding-block: var(--block-y); }
+.block--switch { padding-block: var(--block-y-switch) var(--block-y); }
+.on-brand { background: var(--color-brand); color: var(--color-text); }
+.on-ink { background: var(--color-text); color: var(--color-on-ink); }
+.on-accent { background: var(--color-accent); color: var(--color-text); }
+.on-surface { background: var(--color-surface); }
+
+@media (prefers-reduced-motion: reduce) {
+  .btn, .btn:hover, .btn:active { transform: none; }
+  .btn--tg:hover .btn__icon { transform: none; }
+}

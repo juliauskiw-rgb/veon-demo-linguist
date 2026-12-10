@@ -1,0 +1,96 @@
+---
+// How a lesson goes: one ink plane. "60" big on the left (5 cols), the shared conditions once on the right (7 cols),
+// and the level scale Beginner → Advanced across the full width (C-007, C-011, products_services).
+import Section from "./Section.astro";
+import { levels } from "../data/site";
+
+const facts = [
+  "Zoom, Google Meet або інша зручна для вас платформа",
+  "Від одного заняття на тиждень, у міні-групі — два",
+  "Курс і час підбираємо індивідуально",
+  "Доступ до матеріалів курсу",
+  "Комунікативна методика",
+];
+---
+<Section id="how" class="how on-ink block" rec="R-UX-05">
+  <span id="yak-navchaiemo" class="how__anchor" aria-hidden="true"></span>
+  <div class="container how__in">
+    <h2 class="how__h2">Як проходить заняття</h2>
+    <p class="how__sixty"><span class="how__num nums">60</span> <span class="how__unit">хвилин онлайн</span></p>
+    <ul class="how__list">
+      {facts.map((f) => <li>{f}</li>)}
+    </ul>
+
+    <div class="levels" data-reveal data-levels>
+      <p class="levels__title">Рівні від Beginner до Advanced</p>
+      <ol class="levels__scale">
+        {levels.map((l, i) => <li style={`--i:${i}`} lang="en"><span>{l}</span></li>)}
+      </ol>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .how { position: relative; }
+  .how__anchor { position: absolute; top: 0; }
+  .how__in { display: grid; gap: var(--s-4); }
+  .how__h2 { max-width: 14ch; }
+  .how__sixty { display: flex; align-items: baseline; gap: var(--s-2); }
+  .how__num {
+    font: 700 clamp(7rem, 4rem + 14vw, 15rem)/0.82 var(--font-display);
+    letter-spacing: -0.04em; color: var(--color-brand);
+    font-variation-settings: "CRSV" 1;
+  }
+  .how__unit { font-size: var(--fs-21); font-weight: 600; max-width: 8ch; line-height: 1.25; }
+  .how__list { list-style: none; display: grid; border-top: 1px solid var(--color-line-on-ink); }
+  .how__list li {
+    display: grid; grid-template-columns: 1.5rem 1fr; gap: var(--s-2);
+    padding: var(--s-2) 0; border-bottom: 1px solid var(--color-line-on-ink);
+    font-size: var(--fs-21); line-height: 1.4;
+  }
+  .how__list li::before {
+    content: ""; width: 12px; height: 12px; margin-top: 0.5em; border-radius: 50%;
+    background: var(--color-accent);
+  }
+
+  /* level scale: vertical on phone, horizontal from 900px */
+  .levels { margin-top: var(--s-4); }
+  .levels__title { font-size: var(--fs-17); margin-bottom: var(--s-3); }
+  .levels__scale { list-style: none; position: relative; display: grid; gap: var(--s-2); padding-left: var(--s-4); }
+  .levels__scale::before {
+    content: ""; position: absolute; left: 7px; top: 6px; bottom: 6px; width: 2px;
+    background: var(--color-brand);
+  }
+  .levels__scale li { position: relative; font: 600 var(--fs-21)/1.2 var(--font-display); }
+  .levels__scale li::before {
+    content: ""; position: absolute; left: calc(-1 * var(--s-4)); top: 0.2em; width: 16px; height: 16px; border-radius: 50%;
+    background: var(--color-text); border: 3px solid var(--color-brand);
+  }
+  .levels__scale li:last-child::before { background: var(--color-accent); border-color: var(--color-accent); }
+  /* this block reveals its own parts, not itself */
+  :global(.js) .levels[data-reveal]:not(.is-visible) { opacity: 1; transform: none; }
+
+  @media (min-width: 900px) {
+    /* left: heading and "60 хвилин онлайн" on one baseline; right: the list from the heading down, so no empty half beside "60" */
+    .how__in { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); row-gap: var(--s-4); align-items: start; }
+    .how__h2 { grid-column: 1 / span 5; grid-row: 1; align-self: start; }
+    .how__sixty { grid-column: 1 / span 5; grid-row: 2; flex-direction: row; align-items: baseline; gap: var(--s-2); align-self: end; }
+    .how__list { grid-column: 7 / -1; grid-row: 1 / span 2; align-self: stretch; display: flex; flex-direction: column; justify-content: space-between; }
+    .how__list li { flex: 1; align-items: center; }
+    .how__list li::before { margin-top: 0; }
+    .levels { grid-column: 1 / -1; margin-top: var(--s-5); }
+    .levels__scale { grid-template-columns: repeat(6, 1fr); gap: var(--s-2); padding: var(--s-5) 0 0; }
+    .levels__scale::before { left: 0; right: 0; top: 7px; bottom: auto; width: auto; height: 2px; transform-origin: left; }
+    .levels__scale li { font-size: var(--fs-17); }
+    .levels__scale li::before { left: 0; top: calc(-1 * var(--s-5)); }
+
+    /* motion 5: the line draws left to right, marks follow — once, when it comes into view (visible at rest) */
+    .levels:global(.is-visible) .levels__scale::before { animation: draw 700ms var(--ease-out) both; }
+    .levels:global(.is-visible) .levels__scale li { animation: mark 360ms var(--ease-out) both; animation-delay: calc(200ms + var(--i) * 60ms); }
+  }
+  @keyframes draw { from { transform: scaleX(0); } to { transform: scaleX(1); } }
+  @keyframes mark { from { opacity: 0; transform: translateY(6px); } to { opacity: 1; transform: none; } }
+  @media (prefers-reduced-motion: reduce) {
+    .levels:global(.is-visible) .levels__scale::before, .levels:global(.is-visible) .levels__scale li { animation: none; }
+  }
+</style>

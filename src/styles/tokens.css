@@ -1,0 +1,102 @@
+/* Hallmark · shape: two-tier type poster, phrasebook sections · genre: playful · theme: custom · job: book · idea: "Привіт чотирма письмами: розмовник у фірмових кольорах, де привітання веде до ціни, а ціна до розмови в Telegram" · vibe: "живий дружній розмовник, бірюза і помаранч"
+ * paper: #FBFEFD · accent: #F5A623 · display: Geologica · body: Fixel Text · hero: чотири привітання на всю ширину над H1 і діями, суцільна бірюза · nav: logo left, anchors, Telegram button right (R-UX-02) · footer: light single band, no wordmark · imagery: none (logo only) · signature: привітання рідним письмом відкриває ціни своєї мови
+ * axes: light/grotesk-sans/chromatic-amber · posture: committed · contrast: pass · fold: pass · v2.0.0 */
+/* Hallmark · pre-emit critique: P4 H4 E4 S4 R4 V4 · weakest: imagery (no client photos), carried by multi-script type and brand colour planes */
+/* Line 1 of this file is the Hallmark stamp (docs/process/hallmark.md), filled from design/concept.md. */
+
+/* Fonts: self-hosted, OFL 1.1 (licences in /public/fonts). Geologica — Google Fonts subsets (latin, cyrillic), variable wght + CRSV.
+   Fixel Text — MacPaw (github.com/MacPaw/Fixel), subset to Latin + Ukrainian Cyrillic.
+   Three weights on the page: 400 (Fixel regular), 600 (Fixel semibold, Geologica), 700 (Geologica). */
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/geologica-cyrillic.woff2") format("woff2");
+  unicode-range: U+0301, U+0400-045F, U+0490-0491, U+04B0-04B1, U+2116;
+}
+@font-face {
+  font-family: "Geologica";
+  font-style: normal;
+  font-weight: 600 700;
+  font-display: swap;
+  src: url("/fonts/geologica-latin.woff2") format("woff2");
+  unicode-range: U+0000-00FF, U+0131, U+0152-0153, U+02BB-02BC, U+02C6, U+02DA, U+02DC, U+0304, U+0308, U+0329, U+2000-206F, U+20AC, U+2122, U+2191, U+2193, U+2212, U+2215, U+FEFF, U+FFFD;
+}
+@font-face {
+  font-family: "Fixel Text";
+  font-style: normal;
+  font-weight: 400;
+  font-display: swap;
+  src: url("/fonts/fixel-text-regular.woff2") format("woff2");
+}
+@font-face {
+  font-family: "Fixel Text";
+  font-style: normal;
+  font-weight: 600;
+  font-display: swap;
+  src: url("/fonts/fixel-text-semibold.woff2") format("woff2");
+}
+
+/* Client design tokens — only from design/concept.md (veon-concept: colors, fonts). */
+:root {
+  /* colour roles */
+  --color-bg: #FBFEFD;          /* paper */
+  --color-surface: #E6F6F4;     /* turquoise tint */
+  --color-brand: #7FD8D2;       /* Linguist turquoise: background plane only, text on it is ink */
+  --color-text: #10313A;        /* ink / petrol */
+  --color-muted: #4B646B;       /* secondary text on paper/surface only */
+  --color-link: #2D5B6F;        /* links on light */
+  --color-accent: #F5A623;      /* action: background only, text on it is ink */
+  --color-on-ink: #FBFEFD;
+  --color-accent-ink: #10313A;  /* text on accent */
+  --shadow-lift: 0 6px 0 -2px color-mix(in srgb, #10313A 22%, transparent);
+  --color-line: color-mix(in srgb, #10313A 16%, transparent);
+  --color-line-strong: color-mix(in srgb, #10313A 34%, transparent);
+  --color-line-on-ink: color-mix(in srgb, #FBFEFD 22%, transparent);
+
+  /* type */
+  --font-display: "Geologica", "Fixel Text", system-ui, sans-serif;
+  --font-body: "Fixel Text", system-ui, -apple-system, "Segoe UI", sans-serif;
+
+  --fs-14: 0.875rem;
+  --fs-17: 1.0625rem;
+  --fs-21: 1.3125rem;
+  --fs-27: 1.6875rem;
+  --fs-h1: clamp(1.875rem, 1.35rem + 1.9vw, 3rem);
+  --fs-h2: clamp(2.25rem, 1.8rem + 1.6vw, 3.5rem);
+  --fs-display: clamp(2.5rem, 0.9rem + 6.2vw, 7rem);
+  --lh-text: 1.55;
+  --lh-tight: 1.08;
+
+  /* space: 8px base */
+  --s-1: 0.5rem;
+  --s-2: 1rem;
+  --s-3: 1.5rem;
+  --s-4: 2rem;
+  --s-5: 2.5rem;
+  --s-6: 3rem;
+  --s-8: 4rem;
+  --s-10: 5rem;
+  --s-12: 6rem;
+  --s-15: 7.5rem;
+  --space: clamp(1.5rem, 0.5rem + 3.4vw, 3rem);    /* page gutter: 24 → 48 */
+  --container: 1360px;
+  --block-y: clamp(4.5rem, 2.6rem + 6.4vw, 9rem);  /* 72 on phone → 144 on 1440 */
+  --block-y-switch: clamp(4rem, 3rem + 2vw, 5rem); /* where the background changes */
+
+  /* shape */
+  --radius: 14px;
+  --radius-s: 8px;
+  --btn-h: 52px;
+  --btn-h-s: 44px;
+  --header-h: 72px;
+  --bar-h: 64px;
+
+  /* motion */
+  --ease-out: cubic-bezier(.2, .7, .2, 1);
+  --dur: 600ms;
+  --dur-fast: 180ms;
+  --dur-tab: 240ms;
+  /* breakpoints used in media queries: 600px, 900px, 1200px */
+}

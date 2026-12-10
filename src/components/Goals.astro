@@ -1,0 +1,91 @@
+---
+// Goals: the visitor answers the phrasebook question with one of five replies; four open the right price, one opens translations.
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { goals } from "../data/site";
+---
+<Section id="goals" class="goals block goals--tight" rec="R-UX-05">
+  <span id="meta" class="goals__anchor" aria-hidden="true"></span>
+  <div class="container goals__in">
+    <div class="goals__head">
+      <h2 class="goals__h2">Що вам потрібно?</h2>
+      <p class="goals__sub muted">Оберіть відповідь: покажемо формат і ціну.</p>
+    </div>
+    <ul class="goals__list">
+      {goals.map((g) => (
+        <li>
+          <a
+            class="answer"
+            href={g.lang ? `#tsiny-${g.lang}` : "#pereklady"}
+            data-goto-lang={g.lang || undefined}
+            data-goto-col={g.col || undefined}
+            data-goto-variant={g.variant || undefined}
+          >
+            <span class="answer__text">{g.text}</span>
+            <span class="answer__hint">{g.hint}</span>
+            <span class="answer__go" aria-hidden="true"><Icon name="arrow" size={22} /></span>
+          </a>
+        </li>
+      ))}
+    </ul>
+  </div>
+</Section>
+
+<style>
+  .goals { position: relative; }
+  .goals--tight { padding-bottom: var(--s-6); }
+  .goals__anchor { position: absolute; top: 0; }
+  .goals__in { display: grid; gap: var(--s-5); }
+  .goals__head { display: grid; gap: var(--s-2); align-content: start; }
+  .goals__sub { font-size: var(--fs-17); }
+
+  .goals__list { list-style: none; display: grid; border-top: 1.5px solid var(--color-text); }
+  .answer {
+    position: relative;
+    display: grid; grid-template-columns: 1fr auto; column-gap: var(--s-2); row-gap: 0.25rem;
+    padding: var(--s-3) 0;
+    border-bottom: 1px solid var(--color-line-strong);
+    text-decoration: none;
+  }
+  /* hover plane: turquoise tint slides in from the left (transform only) */
+  .answer::before {
+    content: ""; position: absolute; inset: 0 calc(-1 * var(--s-2));
+    background: var(--color-surface); border-radius: var(--radius-s);
+    transform: scaleX(0); transform-origin: left; z-index: -1;
+    transition: transform 220ms var(--ease-out);
+  }
+  .answer__text {
+    grid-column: 1; font: 600 var(--fs-27)/1.15 var(--font-display);
+    font-variation-settings: "CRSV" 0.6;
+  }
+  .answer__hint { grid-column: 1; color: var(--color-muted); font-size: var(--fs-17); }
+  .answer__go {
+    grid-column: 2; grid-row: 1 / span 2; align-self: center;
+    display: grid; place-items: center; width: 48px; height: 48px; border-radius: 50%;
+    border: 1.5px solid var(--color-text);
+    transition: transform var(--dur-fast) var(--ease-out), background-color var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) {
+    .answer:hover::before { transform: scaleX(1); }
+    .answer:hover .answer__go { transform: translateX(4px); background: var(--color-accent); border-color: var(--color-accent); }
+  }
+  .answer:active .answer__go { transform: scale(0.94); }
+  .goals__list li { position: relative; isolation: isolate; }
+
+  @media (min-width: 900px) {
+    /* question across the top, the five replies as full-width rows: reply | hint | arrow (no empty left column) */
+    .goals__in { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); row-gap: var(--s-5); }
+    .goals__head { grid-column: 1 / -1; grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); align-items: end; }
+    .goals__h2 { grid-column: 1 / span 7; }
+    .goals__sub { grid-column: 8 / -1; font-size: var(--fs-21); }
+    .goals__list { grid-column: 1 / -1; }
+    .answer { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); align-items: center; padding: var(--s-3) 0; }
+    .answer__text { grid-column: 1 / span 7; font-size: clamp(1.6875rem, 0.9rem + 1.5vw, 2.5rem); }
+    .answer__hint { grid-column: 8 / span 4; grid-row: 1; }
+    .answer__go { grid-column: 12; grid-row: 1; justify-self: end; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .answer::before, .answer__go { transition: none; }
+    .answer:hover .answer__go, .answer:active .answer__go { transform: none; }
+  }
+</style>

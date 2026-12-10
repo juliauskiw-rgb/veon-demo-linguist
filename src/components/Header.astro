@@ -1,0 +1,136 @@
+---
+// Header: logo → top of page, anchors to homepage blocks, small «Кабінет учня» (future page), Telegram always at hand (R-UX-02).
+// Phone: logo, round Telegram button, menu on <details> (works without JS), full-screen panel with Telegram and phone.
+import FutureLink from "./FutureLink.astro";
+import TgButton from "./TgButton.astro";
+import Icon from "./Icon.astro";
+import { contacts, FUTURE } from "../data/site";
+
+const nav = [
+  { href: "#meta", label: "Формати" },
+  { href: "#tsiny", label: "Ціни" },
+  { href: "#yak-navchaiemo", label: "Як навчаємо" },
+  { href: "#kluby", label: "Клуби" },
+  { href: "#pereklady", label: "Переклади" },
+  { href: "#kontakty", label: "Контакти" },
+];
+---
+<header class="hdr" data-header>
+  <div class="hdr__bar container">
+    <a class="hdr__logo" href="#start" aria-label="Linguist — на початок сторінки">
+      <picture>
+        <source srcset="/img/linguist-logo-mark.webp" type="image/webp" />
+        <img src="/img/linguist-logo-mark.png" width="113" height="74" alt="Linguist" fetchpriority="high" />
+      </picture>
+    </a>
+
+    <nav class="hdr__nav" aria-label="Розділи сторінки" data-rec="R-WEB-01">
+      <ul>
+        {nav.map((n) => <li><a href={n.href}>{n.label}</a></li>)}
+      </ul>
+    </nav>
+
+    <div class="hdr__end">
+      <FutureLink note={FUTURE} class="hdr__cab" data-rec="R-UX-08">Кабінет учня</FutureLink>
+      <TgButton label="Telegram" size="s" class="hdr__tg" />
+      <a class="hdr__tg-round" href={contacts.telegram} target="_blank" rel="noopener" aria-label="Написати в Telegram" data-rec="R-UX-02">
+        <Icon name="telegram" size={22} />
+      </a>
+      <details class="menu" data-menu>
+        <summary class="menu__toggle" aria-label="Меню">
+          <span class="menu__lines" aria-hidden="true"><span></span><span></span></span>
+        </summary>
+        <div class="menu__panel">
+          <nav aria-label="Меню">
+            <ul class="menu__list">
+              {nav.map((n) => <li><a href={n.href} data-menu-link>{n.label}</a></li>)}
+            </ul>
+          </nav>
+          <div class="menu__actions">
+            <TgButton full />
+            <a class="btn btn--ghost btn--full" href={contacts.phoneHref} data-rec="R-UX-01"><Icon name="phone" class="btn__icon" />{contacts.phone}</a>
+            <FutureLink note={FUTURE} class="menu__cab" data-rec="R-UX-08">Кабінет учня</FutureLink>
+          </div>
+        </div>
+      </details>
+    </div>
+  </div>
+</header>
+
+<style>
+  .hdr {
+    position: sticky; top: 0; z-index: 50;
+    background: var(--color-brand);
+  }
+  /* paper layer fades in after the hero (class set by page.ts); opacity only */
+  .hdr::before {
+    content: ""; position: absolute; inset: 0;
+    background: var(--color-bg);
+    border-bottom: 1px solid var(--color-line);
+    opacity: 0; transition: opacity 220ms var(--ease-out);
+  }
+  .hdr:global(.is-scrolled)::before { opacity: 1; }
+  .hdr__bar {
+    position: relative;
+    display: flex; align-items: center; gap: var(--s-3);
+    min-height: var(--header-h);
+  }
+  .hdr__logo { display: block; flex: none; border-radius: var(--radius-s); }
+  .hdr__logo img { width: 74px; height: auto; }
+
+  .hdr__nav { display: none; margin-inline: auto; }
+  .hdr__nav ul { display: flex; gap: clamp(1rem, 0.2rem + 1.4vw, 2rem); list-style: none; }
+  .hdr__nav a {
+    position: relative; display: inline-block; padding-block: 0.75rem;
+    font-weight: 600; text-decoration: none; white-space: nowrap;
+  }
+  .hdr__nav a::after {
+    content: ""; position: absolute; left: 0; right: 0; bottom: 0.45rem; height: 2px;
+    background: currentColor; transform: scaleX(0); transform-origin: left;
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .hdr__nav a:hover::after { transform: scaleX(1); }
+
+  .hdr__end { display: flex; align-items: center; gap: var(--s-2); margin-left: auto; }
+  .hdr__cab { display: none; font-size: var(--fs-14); color: var(--color-text); }
+  :global(.hdr__tg) { display: none !important; }
+  .hdr__tg-round {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    background: var(--color-accent); color: var(--color-accent-ink);
+    transition: transform var(--dur-fast) var(--ease-out);
+  }
+  .hdr__tg-round:active { transform: scale(0.94); }
+
+  /* menu (phone) */
+  .menu__toggle {
+    display: grid; place-items: center; width: 44px; height: 44px; border-radius: 50%;
+    border: 2px solid var(--color-text); cursor: pointer; list-style: none;
+  }
+  .menu__toggle::-webkit-details-marker { display: none; }
+  .menu__lines { display: grid; gap: 4px; }
+  .menu__lines span { display: block; width: 18px; height: 2px; background: var(--color-text); border-radius: 2px; transition: transform var(--dur-fast) var(--ease-out); }
+  .menu[open] .menu__lines span:first-child { transform: translateY(3px) rotate(45deg); }
+  .menu[open] .menu__lines span:last-child { transform: translateY(-3px) rotate(-45deg); }
+  .menu__panel {
+    position: fixed; inset: var(--header-h) 0 0 0; z-index: 49;
+    display: flex; flex-direction: column; justify-content: space-between; gap: var(--s-4);
+    padding: var(--s-4) var(--space) calc(var(--s-4) + env(safe-area-inset-bottom));
+    background: var(--color-bg); overflow-y: auto;
+  }
+  .menu:not([open]) .menu__panel { display: none; }
+  .menu__list { list-style: none; display: grid; }
+  .menu__list a {
+    display: block; padding-block: 0.7rem;
+    font: 600 var(--fs-27)/1.2 var(--font-display);
+    text-decoration: none; white-space: nowrap; border-bottom: 1px solid var(--color-line);
+  }
+  .menu__actions { display: grid; gap: var(--s-2); justify-items: center; }
+  .menu__cab { font-size: var(--fs-14); padding-block: 0.5rem; }
+
+  @media (min-width: 1200px) {
+    .hdr__nav, .hdr__cab { display: block; }
+    .hdr__cab { display: inline-flex; }
+    :global(.hdr__tg) { display: inline-flex !important; }
+    .hdr__tg-round, .menu { display: none; }
+  }
+</style>

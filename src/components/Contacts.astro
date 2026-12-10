@@ -1,0 +1,87 @@
+---
+// Contacts: brand turquoise again — the page ends with the same action it started with. The Telegram handle is the last line of the conversation.
+import Section from "./Section.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, FUTURE } from "../data/site";
+---
+<Section id="contacts" class="ct on-brand block">
+  <span id="kontakty" class="ct__anchor" aria-hidden="true"></span>
+  <div class="container ct__in">
+    <h2 class="ct__h2">Напишіть&nbsp;— підберемо курс і час</h2>
+    <p class="ct__path">
+      <span>Напишіть або подзвоніть</span>
+      <Icon name="arrow" size={22} class="ct__arrow" />
+      <span>підберемо курс і час</span>
+      <Icon name="arrow" size={22} class="ct__arrow" />
+      <span>перше заняття онлайн</span>
+    </p>
+
+    <a class="ct__handle" href={contacts.telegram} target="_blank" rel="noopener" data-rec="R-UX-02">
+      <span class="ct__handle-text">{contacts.telegramHandle}</span>
+      <span class="ct__handle-cta"><Icon name="telegram" size={22} />Написати в Telegram</span>
+    </a>
+
+    <dl class="ct__list">
+      <div><dt>Телефон</dt><dd><a href={contacts.phoneHref} data-rec="R-UX-01">{contacts.phone}</a></dd></div>
+      <div><dt>E-mail</dt><dd><a href={contacts.emailHref} data-rec="R-UX-03">{contacts.email}</a></dd></div>
+      <div><dt>Instagram</dt><dd><a href={contacts.instagram} target="_blank" rel="noopener" data-rec="R-UX-13">{contacts.instagramHandle}</a></dd></div>
+      <div><dt>Де ми</dt><dd>Львів, навчання онлайн</dd></div>
+    </dl>
+
+    <p class="ct__future">
+      <FutureLink note={FUTURE}>Онлайн-заявка</FutureLink>
+      <FutureLink note={FUTURE}>Перевірити рівень</FutureLink>
+    </p>
+  </div>
+</Section>
+
+<style>
+  .ct { position: relative; }
+  .ct__anchor { position: absolute; top: 0; }
+  .ct__in { display: grid; gap: var(--s-4); }
+  .ct__h2 { max-width: 16ch; }
+  .ct__path { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-2); font-size: var(--fs-21); font-weight: 400; }
+  :global(.ct__arrow) { flex: none; }
+
+  .ct__handle {
+    display: grid; gap: var(--s-2); justify-items: start;
+    padding-block: var(--s-4); border-block: 1.5px solid var(--color-text);
+    text-decoration: none;
+  }
+  .ct__handle-text {
+    font: 700 clamp(1.75rem, 0.2rem + 8.4vw, 8.5rem)/1 var(--font-display);
+    letter-spacing: -0.03em; font-variation-settings: "CRSV" 1;
+    max-width: 100%; overflow-wrap: anywhere;
+    text-decoration: underline; text-decoration-color: var(--color-accent);
+    text-decoration-thickness: 0.09em; text-underline-offset: 0.12em; text-decoration-skip-ink: none;
+  }
+  .ct__handle-cta {
+    display: inline-flex; align-items: center; gap: 0.625rem;
+    min-height: var(--btn-h); padding: 0 1.375rem; border-radius: var(--radius);
+    background: var(--color-accent); color: var(--color-accent-ink); font-weight: 600;
+    transition: transform var(--dur-fast) var(--ease-out), box-shadow var(--dur-fast) var(--ease-out);
+  }
+  @media (hover: hover) { .ct__handle:hover .ct__handle-cta { transform: translateY(-2px); box-shadow: var(--shadow-lift); } }
+  .ct__handle:active .ct__handle-cta { transform: scale(0.98); }
+
+  .ct__list { display: grid; gap: var(--s-3); margin: 0; }
+  .ct__list dt { font-size: var(--fs-14); font-weight: 400; margin-bottom: 0.25rem; }
+  .ct__list dd { margin: 0; font-size: var(--fs-21); font-weight: 600; overflow-wrap: anywhere; }
+  .ct__list a { text-decoration: underline; text-decoration-thickness: 1.5px; text-underline-offset: 0.2em; }
+  .ct__list a:hover { text-decoration-thickness: 3px; }
+  .ct__future { display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-4); }
+
+  @media (min-width: 600px) { .ct__list { grid-template-columns: 1fr 1fr; } }
+  @media (min-width: 900px) {
+    .ct__in { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); }
+    .ct__h2 { grid-column: 1 / span 7; }
+    .ct__path { grid-column: 8 / -1; align-self: end; }
+    .ct__handle { grid-column: 1 / -1; grid-template-columns: 1fr auto; align-items: end; }
+    .ct__list { grid-column: 1 / -1; grid-template-columns: repeat(4, 1fr); }
+    .ct__future { grid-column: 1 / -1; }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .ct__handle:hover .ct__handle-cta, .ct__handle:active .ct__handle-cta { transform: none; }
+  }
+</style>

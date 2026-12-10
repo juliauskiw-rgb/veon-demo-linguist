@@ -1,0 +1,58 @@
+---
+// Clubs: the only orange plane. Four club names as large dictionary entries; 250 грн and announcements in Instagram (products_services, C-003).
+import Section from "./Section.astro";
+import Icon from "./Icon.astro";
+import { clubs, contacts } from "../data/site";
+---
+<Section id="clubs" class="clubs on-accent block">
+  <span id="kluby" class="clubs__anchor" aria-hidden="true"></span>
+  <div class="container clubs__in">
+    <div class="clubs__head">
+      <h2 class="clubs__h2">Після уроку&nbsp;— практика в клубах</h2>
+      <p class="clubs__p">«Якісно, швидко, весело» — так ми говоримо про навчання в Linguist. Факультативи — про «весело»: розмова, кіно, граматика й настільні ігри в компанії.</p>
+    </div>
+    <ul class="clubs__list" lang="en">
+      {clubs.map((c, i) => <li style={`--i:${i}`}>{c}</li>)}
+    </ul>
+    <div class="clubs__aside">
+      <p class="clubs__price"><span class="clubs__num nums">250</span> грн</p>
+      <p class="clubs__note">Вартість факультативу. Анонси зустрічей — в Instagram <span class="clubs__handle">{contacts.instagramHandle}</span>.</p>
+      <a class="btn btn--ghost" href={contacts.instagram} target="_blank" rel="noopener" data-rec="R-UX-13"><Icon name="instagram" class="btn__icon" />Анонси в Instagram</a>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .clubs { position: relative; }
+  .clubs__anchor { position: absolute; top: 0; }
+  .clubs__in { display: grid; gap: var(--s-5); }
+  .clubs__head { display: grid; gap: var(--s-3); }
+  .clubs__p { font-size: var(--fs-21); line-height: 1.45; max-width: 40ch; }
+  .clubs__list { list-style: none; display: grid; border-top: 1.5px solid var(--color-text); }
+  .clubs__list li {
+    padding: var(--s-2) 0; border-bottom: 1.5px solid var(--color-text);
+    font: 700 clamp(2.25rem, 1.2rem + 4.6vw, 5.5rem)/1 var(--font-display);
+    letter-spacing: -0.02em; font-variation-settings: "CRSV" 1;
+    overflow-wrap: anywhere;
+  }
+  .clubs__aside { display: grid; gap: var(--s-2); justify-items: start; align-content: start; }
+  .clubs__price { font: 600 var(--fs-27)/1 var(--font-body); }
+  .clubs__num { font-size: clamp(3.5rem, 2.5rem + 3vw, 5rem); letter-spacing: -0.02em; }
+  .clubs__note { max-width: 30ch; }
+  .clubs__handle { font-weight: 600; }
+
+  @media (min-width: 900px) {
+    .clubs__in { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); row-gap: var(--s-6); }
+    .clubs__head { grid-column: 1 / -1; grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); align-items: end; }
+    .clubs__h2 { grid-column: 1 / span 7; }
+    .clubs__p { grid-column: 8 / -1; }
+    .clubs__list { grid-column: 1 / span 7; }
+    .clubs__list li { padding: var(--s-3) 0; }
+    .clubs__list li:nth-child(even) { padding-left: var(--s-10); }
+    .clubs__aside { grid-column: 9 / -1; align-self: end; }
+  }
+  @media (min-width: 1200px) {
+    .clubs__list { grid-column: 1 / span 8; }
+    .clubs__aside { grid-column: 10 / -1; }
+  }
+</style>

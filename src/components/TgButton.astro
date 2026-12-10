@@ -1,0 +1,11 @@
+---
+// The one Telegram action: same look everywhere (header, hero, price columns, translations, contacts, bottom bar).
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+interface Props { label?: string; size?: "m" | "s"; class?: string; full?: boolean; }
+const { label = "Написати в Telegram", size = "m", class: cls, full = false } = Astro.props;
+---
+<a class:list={["btn", "btn--tg", size === "s" && "btn--s", full && "btn--full", cls]} href={contacts.telegram} target="_blank" rel="noopener" data-rec="R-UX-02">
+  <Icon name="telegram" class="btn__icon" />
+  <span>{label}</span>
+</a>

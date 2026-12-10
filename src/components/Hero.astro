@@ -1,0 +1,138 @@
+---
+// Hero: two-tier type poster on brand turquoise. Tier 1 — four greetings in their own scripts, each a link to its prices.
+// Tier 2 — H1 (cols 1–7) and, on its baseline, one paragraph and two actions (cols 8–12). LCP is text; no image.
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import Icon from "./Icon.astro";
+import { languages, contacts } from "../data/site";
+---
+<Section id="hero" class="hero on-brand" rec="R-UX-04,R-UX-10,R-WEB-02">
+  <span id="start" class="anchor-top" aria-hidden="true"></span>
+  <div class="container hero__in">
+    <nav class="hello" aria-label="Ціни за мовою">
+      <ul class="hello__list">
+        {languages.map((l, i) => (
+          <li class="hello__item" style={`--i:${i}`}>
+            <a class="hello__link" href={`#tsiny-${l.id}`} data-goto-lang={l.id}>
+              <span class="hello__word" lang={l.id} dir={l.dir}>{l.hello}</span>
+              <span class="hello__name">{l.name}<span class="visually-hidden">: ціни</span><Icon name="arrow-down" size={16} class="hello__arrow" /></span>
+            </a>
+          </li>
+        ))}
+      </ul>
+    </nav>
+
+    <div class="hero__tier">
+      <h1 class="hero__h1">Англійська, іспанська, японська та арабська онлайн — для дорослих і дітей</h1>
+      <div class="hero__side">
+        <p class="hero__p">Індивідуально, удвох або в міні-групі <span class="nowrap">3–4&nbsp;людини</span>, 60&nbsp;хвилин у&nbsp;Zoom чи Google&nbsp;Meet. Онлайн-центр Linguist зі&nbsp;Львова, з&nbsp;2013&nbsp;року.</p>
+        <div class="hero__actions">
+          <TgButton class="hero__tg" />
+          <a class="btn btn--ghost hero__call" href={contacts.phoneHref} data-rec="R-UX-01"><Icon name="phone" class="btn__icon" />Подзвонити</a>
+        </div>
+        <a class="link hero__prices" href="#tsiny">Подивитися ціни</a>
+      </div>
+    </div>
+  </div>
+</Section>
+
+<style>
+  .hero { position: relative; }
+  .anchor-top { position: absolute; top: 0; }
+  .hero__in {
+    display: grid; align-content: space-between; gap: var(--s-4);
+    gap: var(--s-3);
+    padding-block: var(--s-2) var(--s-5);
+  }
+
+  /* greetings: 2×2 tiles on phone */
+  .hello__list { list-style: none; display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1); }
+  .hello__item { display: grid; }
+  .hello__link {
+    position: relative; display: grid; align-content: space-between; gap: 0.25rem;
+    min-height: 88px; padding: 0.625rem 0.75rem 0.5rem;
+    border: 1.5px solid var(--color-line-strong); border-radius: var(--radius);
+    text-decoration: none;
+    transition: transform var(--dur-fast) var(--ease-out), border-color var(--dur-fast) var(--ease-out);
+  }
+  .hello__word {
+    font: 700 clamp(1.75rem, 1rem + 4.2vw, 2.5rem)/1.1 var(--font-display);
+    font-variation-settings: "CRSV" 1;
+    letter-spacing: -0.015em;
+    justify-self: start; white-space: nowrap;
+  }
+  .hello__word[lang="ja"] { font-size: clamp(1.25rem, 0.6rem + 3.2vw, 1.875rem); font-weight: 600; line-height: 1.35; }
+  .hello__word[lang="ar"] { font-weight: 700; line-height: 1.25; }
+  .hello__name { display: inline-flex; align-items: center; gap: 0.25rem; font-size: var(--fs-14); font-weight: 600; }
+  .hello__arrow { opacity: 0.7; }
+  .hello__link:active { transform: scale(0.98); }
+
+  .hero__tier { display: grid; gap: var(--s-3); }
+  .hero__h1 { font-size: var(--fs-h1); font-weight: 700; line-height: 1.1; max-width: 22ch; font-variation-settings: "CRSV" 0.5; }
+  .hero__side { display: grid; gap: var(--s-3); }
+  .hero__p { font-size: var(--fs-17); max-width: 44ch; }
+  .hero__actions { display: grid; gap: var(--s-1); }
+  .hero__actions :global(.btn) { width: 100%; }
+  .hero__prices { justify-self: start; font-weight: 600; padding-block: 0.5rem; margin-top: calc(-1 * var(--s-1)); }
+
+  @media (min-width: 600px) {
+    .hello__list { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+    .hello__word { font-size: min(2.5rem, calc((100vw - 8rem) / 14.4)); }
+    .hello__word[lang="ja"] { font-size: calc((100vw - 8rem) / 4 / 5.6); }
+    .hero__actions { display: flex; flex-wrap: wrap; }
+    .hero__actions :global(.btn) { width: auto; }
+  }
+
+  /* desktop poster */
+  @media (min-width: 900px) {
+    .hero__in {
+      /* one screen on 1440x900 (hero ends past 84% of the fold), but no tall empty turquoise above or below the row of words */
+      min-height: min(calc(100svh - var(--header-h)), 690px);
+      grid-template-rows: 1fr auto;
+      padding-block: var(--s-4) var(--s-6);
+      gap: var(--s-6);
+    }
+    .hello { align-self: center; }
+    .hello__list { display: flex; justify-content: space-between; align-items: flex-end; gap: var(--s-2); }
+    .hello__link {
+      min-height: 0; padding: 0 0 var(--s-2); border: 0; border-radius: 0;
+      gap: var(--s-1);
+    }
+    /* orange plane under the word on hover/focus (not a text underline) */
+    .hello__link::after {
+      content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 6px;
+      background: var(--color-accent); border-radius: 3px;
+      transform: scaleX(0); transform-origin: left;
+      transition: transform 200ms var(--ease-out);
+    }
+    .hello__link:hover::after, .hello__link:focus-visible::after { transform: scaleX(1); }
+    /* one row of four greetings must fit the container at every width from 900px */
+    .hello__word { font-size: min(var(--fs-display), calc(7.8vw - 0.5rem)); line-height: 1; white-space: nowrap; }
+    .hello__word[lang="ja"] { font-size: calc(min(var(--fs-display), calc(7.8vw - 0.5rem)) * 0.82); line-height: 1.12; }
+    .hello__word[lang="ar"] { font-size: calc(min(var(--fs-display), calc(7.8vw - 0.5rem)) * 1.02); line-height: 1.05; }
+    .hello__name { font-size: var(--fs-17); }
+
+    .hero__tier {
+      grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3);
+      align-items: end;
+      padding-top: var(--s-5); border-top: 1.5px solid var(--color-line-strong);
+    }
+    .hero__h1 { grid-column: 1 / span 6; max-width: 18ch; }
+    .hero__side { grid-column: 7 / -1; }
+  }
+
+  @media (min-width: 1200px) {
+    .hero__h1 { grid-column: 1 / span 7; }
+    .hero__side { grid-column: 8 / -1; }
+  }
+
+  /* motion 1: greetings arrive one after another; H1, text and actions are there at once */
+  @keyframes hello-in { from { opacity: 0; transform: translateY(var(--hello-y, 8px)); } to { opacity: 1; transform: none; } }
+  :global(.js) .hello__item { animation: hello-in 420ms var(--ease-out) both; animation-delay: calc(var(--i) * 110ms + 60ms); }
+  @media (min-width: 900px) { .hello__item { --hello-y: 12px; } }
+  @media (prefers-reduced-motion: reduce) {
+    :global(.js) .hello__item { animation: none; }
+    .hello__link, .hello__link::after { transition: none; }
+    .hello__link:active { transform: none; }
+  }
+</style>

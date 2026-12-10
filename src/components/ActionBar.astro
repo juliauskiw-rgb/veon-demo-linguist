@@ -1,0 +1,33 @@
+---
+// Phone only: Telegram | Подзвонити pinned at the bottom after the hero (R-UX-02). Without JS it is simply always there.
+import Icon from "./Icon.astro";
+import { contacts } from "../data/site";
+---
+<div class="bar" data-actionbar>
+  <a class="bar__tg" href={contacts.telegram} target="_blank" rel="noopener" data-rec="R-UX-02,S-R006,G-R001,M-R002"><Icon name="telegram" size={20} />Telegram</a>
+  <a class="bar__call" href={contacts.phoneHref} data-rec="R-UX-01,G-R001,M-R002"><Icon name="phone" size={20} />Подзвонити</a>
+</div>
+
+<style>
+  .bar {
+    position: fixed; left: 0; right: 0; bottom: 0; z-index: 40;
+    display: grid; grid-template-columns: 1fr 1fr; gap: var(--s-1);
+    padding: var(--s-1) var(--s-2) calc(var(--s-1) + env(safe-area-inset-bottom));
+    background: var(--color-bg); border-top: 1px solid var(--color-line);
+    transition: transform 260ms var(--ease-out);
+  }
+  .bar a {
+    display: inline-flex; align-items: center; justify-content: center; gap: 0.5rem;
+    min-height: 48px; border-radius: var(--radius); font-weight: 600; text-decoration: none;
+  }
+  .bar__tg { background: var(--color-accent); color: var(--color-accent-ink); }
+  .bar__call { border: 2px solid var(--color-text); color: var(--color-text); }
+  .bar a:active { transform: scale(0.98); }
+  :global(.js) .bar:not(.is-shown) { transform: translateY(110%); }
+  :global(body) { padding-bottom: var(--bar-h); }
+  @media (min-width: 900px) {
+    .bar { display: none; }
+    :global(body) { padding-bottom: 0; }
+  }
+  @media (prefers-reduced-motion: reduce) { .bar { transition: none; } .bar a:active { transform: none; } }
+</style>

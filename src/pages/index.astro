@@ -1,0 +1,48 @@
+---
+import Base from "../layouts/Base.astro";
+import Header from "../components/Header.astro";
+import Hero from "../components/Hero.astro";
+import Goals from "../components/Goals.astro";
+import Prices from "../components/Prices.astro";
+import How from "../components/How.astro";
+import Clubs from "../components/Clubs.astro";
+import Translations from "../components/Translations.astro";
+import Contacts from "../components/Contacts.astro";
+import Footer from "../components/Footer.astro";
+import ActionBar from "../components/ActionBar.astro";
+import CookieNote from "../components/CookieNote.astro";
+import { contacts } from "../data/site";
+
+const title = "Курси англійської та інших мов онлайн | Linguist, Львів";
+const description = "Англійська, іспанська, японська й арабська онлайн з Linguist (Львів, з 2013). Індивідуально, удвох, міні-група 3–4, для дітей, НМТ, IELTS. Ціни на сайті.";
+
+// Offer markup waits for the client to confirm prices (R-UX-06); organisation data only.
+const org = {
+  "@context": "https://schema.org",
+  "@type": "EducationalOrganization",
+  name: "Linguist",
+  description: "Онлайн-центр іноземних мов",
+  telephone: "+380980951800",
+  email: contacts.email,
+  address: { "@type": "PostalAddress", addressLocality: "Львів", addressCountry: "UA" },
+  sameAs: [contacts.instagram, contacts.telegram],
+};
+---
+<Base lang="uk" title={title} description={description}>
+  <script slot="head" type="application/ld+json" set:html={JSON.stringify(org)} />
+  <Header slot="header" />
+  <Hero />
+  <Goals />
+  <Prices />
+  <How />
+  <Clubs />
+  <Translations />
+  <Contacts />
+  <Footer slot="footer" />
+  <ActionBar slot="after" />
+  <CookieNote slot="after" />
+</Base>
+
+<script>
+  import "../scripts/page.ts";
+</script>

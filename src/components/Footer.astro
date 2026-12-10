@@ -1,0 +1,42 @@
+---
+// Footer: light single band, no big wordmark (concept §5).
+import FutureLink from "./FutureLink.astro";
+import { contacts, FUTURE } from "../data/site";
+---
+<footer class="ft">
+  <div class="container ft__in">
+    <div class="ft__brand">
+      <a class="ft__logo" href="#start" aria-label="Linguist — на початок сторінки">
+        <img src="/img/linguist-logo-mark.png" width="113" height="74" alt="Linguist" loading="lazy" decoding="async" />
+      </a>
+      <p class="muted">Онлайн-центр іноземних мов, Львів</p>
+    </div>
+    <ul class="ft__links">
+      <li><a class="link" href={contacts.phoneHref} data-rec="R-UX-01">{contacts.phone}</a></li>
+      <li><a class="link" href={contacts.emailHref} data-rec="R-UX-03">{contacts.email}</a></li>
+      <li><a class="link" href={contacts.telegram} target="_blank" rel="noopener" data-rec="R-UX-02,R-UX-13">Telegram</a></li>
+      <li><a class="link" href={contacts.instagram} target="_blank" rel="noopener" data-rec="R-UX-13">Instagram</a></li>
+    </ul>
+    <div class="ft__meta">
+      <FutureLink note={FUTURE} data-rec="R-UX-08">Кабінет учня</FutureLink>
+      <FutureLink note={FUTURE}>Політика конфіденційності</FutureLink>
+      <span class="muted">© 2013–2026 Linguist</span>
+    </div>
+  </div>
+</footer>
+
+<style>
+  .ft { border-top: 1px solid var(--color-line); padding-block: var(--s-6); font-size: var(--fs-14); }
+  .ft__in { display: grid; gap: var(--s-4); }
+  .ft__brand { display: flex; align-items: center; gap: var(--s-2); }
+  .ft__logo { border-radius: var(--radius-s); flex: none; }
+  .ft__logo img { width: 64px; }
+  .ft__links { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1) var(--s-3); font-size: var(--fs-17); }
+  .ft__links a { display: inline-block; padding-block: 0.375rem; }
+  .ft__meta { display: flex; flex-wrap: wrap; align-items: center; gap: var(--s-1) var(--s-3); }
+  @media (min-width: 900px) {
+    .ft__in { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: var(--s-3) var(--s-5); }
+    .ft__links { justify-content: flex-end; }
+    .ft__meta { grid-column: 1 / -1; padding-top: var(--s-3); border-top: 1px solid var(--color-line); }
+  }
+</style>

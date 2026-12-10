@@ -1,0 +1,59 @@
+---
+// Translations: a separate audience; the shortest path is to send the document by e-mail (products_services).
+import Section from "./Section.astro";
+import TgButton from "./TgButton.astro";
+import FutureLink from "./FutureLink.astro";
+import Icon from "./Icon.astro";
+import { contacts, FUTURE } from "../data/site";
+
+const facts = ["Нотаріальне засвідчення", "Кур'єрська доставка"];
+---
+<Section id="translations" class="tr block">
+  <span id="pereklady" class="tr__anchor" aria-hidden="true"></span>
+  <div class="container tr__in">
+    <div class="tr__main">
+      <h2 class="tr__h2">Переклади документів, сайтів і текстів</h2>
+      <ul class="tr__facts">
+        {facts.map((f) => <li>{f}</li>)}
+      </ul>
+      <FutureLink note={FUTURE}>Детальніше про переклади</FutureLink>
+    </div>
+    <div class="tr__send on-surface">
+      <p class="tr__label">Надішліть документ на пошту</p>
+      <a class="tr__mail" href={contacts.emailHref} data-rec="R-UX-03"><Icon name="mail" size={28} class="tr__mail-icon" /><span>{contacts.email}</span></a>
+      <p class="tr__or muted">або напишіть у Telegram</p>
+      <TgButton />
+    </div>
+  </div>
+</Section>
+
+<style>
+  .tr { position: relative; }
+  .tr__anchor { position: absolute; top: 0; }
+  .tr__in { display: grid; gap: var(--s-5); }
+  .tr__main { display: grid; gap: var(--s-4); justify-items: start; align-content: start; }
+  .tr__facts { list-style: none; display: flex; flex-wrap: wrap; gap: var(--s-1); }
+  .tr__facts li {
+    padding: 0.5rem 1rem; border: 1.5px solid var(--color-text); border-radius: 999px;
+    font-weight: 600;
+  }
+  .tr__send { display: grid; gap: var(--s-2); justify-items: start; padding: var(--s-4) var(--s-3); border-radius: var(--radius); }
+  .tr__label { font-weight: 600; font-size: var(--fs-17); }
+  .tr__mail {
+    display: inline-flex; align-items: center; gap: var(--s-1); max-width: 100%;
+    font: 600 clamp(1.125rem, 0.6rem + 2.4vw, 2.25rem)/1.15 var(--font-display);
+    color: var(--color-text); text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.18em;
+    overflow-wrap: anywhere;
+  }
+  .tr__mail span { min-width: 0; }
+  :global(.tr__mail-icon) { flex: none; transition: transform var(--dur-fast) var(--ease-out); }
+  @media (hover: hover) { .tr__mail:hover :global(.tr__mail-icon) { transform: translateY(-2px); } }
+  .tr__or { max-width: 36ch; }
+
+  @media (min-width: 900px) {
+    .tr__in { grid-template-columns: repeat(12, 1fr); column-gap: var(--s-3); align-items: start; }
+    .tr__main { grid-column: 1 / span 6; }
+    .tr__send { grid-column: 8 / -1; padding: var(--s-6) var(--s-5); }
+  }
+  @media (prefers-reduced-motion: reduce) { .tr__mail:hover :global(.tr__mail-icon) { transform: none; } }
+</style>
