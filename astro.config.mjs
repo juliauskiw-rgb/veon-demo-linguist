@@ -2,7 +2,7 @@
 import { defineConfig } from "astro/config";
 
 export default defineConfig({
-  build: { inlineStylesheets: "auto" },
+  build: { inlineStylesheets: "always" },
   compressHTML: true,
   devToolbar: { enabled: false },
 });
